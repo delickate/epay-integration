@@ -20,11 +20,11 @@ class EpayIntegrationServiceProvider extends ServiceProvider
             __DIR__.'/Module/EPay' => base_path('Modules/EPay'),
         ], 'epay-migrations');
 
-        if ($this->app->runningInConsole()) {
-            $this->commands([
-                Console\InstallEpayModule::class,
-            ]);
-        }
+        // if ($this->app->runningInConsole()) {
+        //     $this->commands([
+        //         Console\InstallEpayModule::class,
+        //     ]);
+        // }
 
         // $this->publishes([
         //     __DIR__.'/../config/epay.php' => config_path('epay.php'),
