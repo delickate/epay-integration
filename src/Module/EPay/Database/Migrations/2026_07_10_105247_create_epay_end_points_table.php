@@ -11,18 +11,22 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('epay_end_points', function (Blueprint $table) {
-            $table->id();
+        if (!Schema::hasTable('epay_logs')) 
+        {
 
-            $table->string('method', 20);
-            $table->string('base_url', 500);
-            $table->string('remaining_url', 500);
-            $table->text('payloads')->nullable();
+            Schema::create('epay_logs', function (Blueprint $table) {
+                $table->id();
 
-            $table->timestamps();
-            $table->unsignedBigInteger('deleted_by')->nullable();
-            $table->softDeletes();
-        });
+                $table->string('method', 20);
+                $table->string('base_url', 500);
+                $table->string('remaining_url', 500);
+                $table->text('payloads')->nullable();
+
+                $table->timestamps();
+                $table->unsignedBigInteger('deleted_by')->nullable();
+                $table->softDeletes();
+            });
+        }
     }
 
     /**

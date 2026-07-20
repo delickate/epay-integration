@@ -12,8 +12,8 @@ class EpayClientInfoSeeder extends Seeder
         DB::table('epay_client_info')->updateOrInsert(
             ['epay_id' => 1],
             [
-                'epay_client_id' => null,
-                'epay_client_secret_key' => null,
+                'epay_client_id' => 'wqer76qw89r7w',
+                'epay_client_secret_key' => 'as8f7as98f7asd98f7ads89f7ads98f7as',
                 'epay_token_type' => null,
                 'epay_access_token' => null,
                 'epay_last_updated' => now(),
