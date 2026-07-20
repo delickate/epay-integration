@@ -18,7 +18,7 @@ class EpayIntegrationServiceProvider extends ServiceProvider
     {
         $this->publishes([
             __DIR__.'/Module/EPay' => base_path('Modules/EPay'),
-        ], 'epay-migrations');
+        ], 'epay-integration');
 
         // if ($this->app->runningInConsole()) {
         //     $this->commands([
