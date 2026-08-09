@@ -11,21 +11,24 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('epay_logs', function (Blueprint $table) {
-            $table->id();
+        if (!Schema::hasTable('epay_logs')) 
+        {
+            Schema::create('epay_logs', function (Blueprint $table) {
+                $table->id();
 
-            $table->string('request_url', 500)->nullable();
-            $table->text('request_headers')->nullable();
-            $table->text('request_body')->nullable();
-            $table->string('request_method', 20)->nullable();
-            $table->string('http_code', 10)->nullable();
-            $table->text('response')->nullable();
+                $table->string('request_url', 500)->nullable();
+                $table->text('request_headers')->nullable();
+                $table->text('request_body')->nullable();
+                $table->string('request_method', 20)->nullable();
+                $table->string('http_code', 10)->nullable();
+                $table->text('response')->nullable();
 
-            $table->timestamps();
+                $table->timestamps();
 
-            $table->unsignedBigInteger('deleted_by')->nullable();
-            $table->softDeletes();
-        });
+                $table->unsignedBigInteger('deleted_by')->nullable();
+                $table->softDeletes();
+            });
+        }
 
         
         // Schema::table('epay_logs', function (Blueprint $table) {

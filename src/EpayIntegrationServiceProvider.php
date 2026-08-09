@@ -18,7 +18,7 @@ class EpayIntegrationServiceProvider extends ServiceProvider
     {
         $this->publishes([
             __DIR__.'/Module/EPay' => base_path('Modules/EPay'),
-        ], 'epay-migrations');
+        ], 'epay-integration');
 
         if ($this->app->runningInConsole()) {
             $this->commands([
@@ -34,12 +34,28 @@ class EpayIntegrationServiceProvider extends ServiceProvider
             __DIR__.'/../database/migrations' => database_path('migrations'),
         ], 'epay-migrations');
 
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([
+                Console\InstallEpayModule::class,
+            ]);
+        }
+
+        $this->publishes([
+            __DIR__.'/../config/epay.php' => config_path('epay.php'),
+        ], 'epay-config');
+
+        // $this->publishes([
+        //     __DIR__.'/../database/migrations' => database_path('migrations'),
+        // ], 'epay-migrations');
+
         $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
 
         $this->loadViewsFrom(
             __DIR__.'/../resources/views',
             'epay'
         );
+
 
         $this->loadMigrationsFrom(
             __DIR__.'/../database/migrations'
