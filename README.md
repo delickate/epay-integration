@@ -37,6 +37,26 @@ Install the package using Composer:
 ```bash
 composer require delickate/epay-integration:^1.0.1
 ```
+pubpish it
+
+```bash
+php artisan vendor:publish --provider="Delickate\EpayIntegration\EpayIntegrationServiceProvider"
+```
+
+run migrations now either like this
+
+```bash
+php artisan migrate
+```
+
+or each table migration separatly
+
+```bash
+php artisan migrate --path=database/migrations/2026_07_10_000000_create_epay_client_info_table.php
+php artisan migrate --path=database/migrations/2026_07_10_100048_create_epay_logs_table.php
+php artisan migrate --path=database/migrations/2026_07_10_105247_create_epay_end_points_table.php
+
+```
 
 After installation, Laravel should automatically discover the package service provider.
 
