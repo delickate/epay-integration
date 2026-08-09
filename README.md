@@ -58,6 +58,13 @@ php artisan migrate --path=database/migrations/2026_07_10_105247_create_epay_end
 
 ```
 
+and add following html in your left navigation
+```bash
+<li><a href='./epay/client-info'>Client info</a></li>
+<li><a href='./epay/epay-endpoints'>End points</a></li>
+<li><a href='./epay/epay-logs'>epay logs</a></li>
+```
+
 After installation, Laravel should automatically discover the package service provider.
 
 You can verify that the package has been installed successfully by running:

@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasTable('epay_logs')) 
+        if (!Schema::hasTable('epay_end_points')) 
         {
 
-            Schema::create('epay_logs', function (Blueprint $table) {
+            Schema::create('epay_end_points', function (Blueprint $table) {
                 $table->id();
 
                 $table->string('method', 20);
